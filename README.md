@@ -8,9 +8,9 @@ IZ2S combines a PC setup panel and a console application launcher for **Nintendo
 
 The panel guides SD preparation, PC preparation, connection with automatic save installation, and launch. Once IZ2S is running, PC Link connects the application library and FTP provides file access.
 
-**IZ2S 0.5.0 adds DualBoot installation (IZ2S + KaiHEN)** and launches through compatible **Switch 1 and Switch 2 games on Nintendo Switch 2**. Choose **Only IZ2S** (the default), **DualBoot** or **Only KaiHEN** in the panel. KaiHEN is downloaded separately from its official project; the verified pairing is **KaiHEN 20261201.1 with HEN protocol 14**.
+**IZ2S 0.6.0 uses one combined installation: the IZ2S launcher now runs on top of KaiHEN.** The [SD package](https://github.com/byizmysh/IZ2S-Platform/releases/download/v0.6.0/iz2sciv-core-sd.zip) includes **IZ2S + KaiHEN 20261208.1** from [SeanHeuc/kaihen](https://github.com/SeanHeuc/kaihen); no separate KaiHEN download is needed. **Completely remove the previous IZ2S build before installing this package**, after backing up your personal data. See [Installation](#installation) below.
 
-Load Game preparation and console menu startup have been significantly accelerated by reducing repeated processing and streamlining file reads. The panel now adapts its instructions to the selected mode and shows clearer connection states. [Changes in 0.5.0](https://github.com/byizmysh/IZ2S-Platform/releases/tag/v0.5.0).
+Load Game preparation and console menu startup have been significantly accelerated by reducing repeated processing and streamlining file reads. [Changes in 0.5.0](https://github.com/byizmysh/IZ2S-Platform/releases/tag/v0.5.0).
 
 IZ2S supports **LayeredFS** based on **KaiHEN 20261201.1** for game mods. It runs on the console without a continuously open PC panel. [Mod setup](tools/layeredfs/README.md).
 
@@ -28,38 +28,21 @@ Firmware, game edition and version are specific requirements; this release does 
 
 ## Installation
 
-Download **[IZ2S-0.5.0-linux.zip](https://github.com/byizmysh/IZ2S-Platform/releases/download/v0.5.0/IZ2S-0.5.0-linux.zip)** for Linux x64 or ARM64. The package includes **`iz2sciv-core-sd.zip`**, an archive of IZ2S installation files whose contents go in the root of your SD card. The console environment, launcher, applications and their licenses are included together. [SHA256 checksums](https://github.com/byizmysh/IZ2S-Platform/releases/download/v0.5.0/SHA256SUMS.txt) are available with the release.
+**The IZ2S launcher now runs on top of KaiHEN.** [iz2sciv-core-sd.zip](https://github.com/byizmysh/IZ2S-Platform/releases/download/v0.6.0/iz2sciv-core-sd.zip) already includes **IZ2S + KaiHEN 20261208.1** from [SeanHeuc/kaihen](https://github.com/SeanHeuc/kaihen). Install this single combined SD package; there is no separate IZ2S or KaiHEN installation to choose. **DualBoot, IZ2S and KaiHEN** are startup-menu choices available after installation.
 
-### PC panel
+1. **If an older IZ2S build is on the SD card, remove it completely first.** Back up the card and any personal files stored inside the old installation, then remove the previous IZ2S build. Do not merge this release into it or reuse its launcher and system files. Keep the `Nintendo` folder and personal applications, saves and other user data; do not format the card. If IZ2S has never been installed on this card, skip this cleanup step.
+2. Download one PC package — [**Full**](https://github.com/byizmysh/IZ2S-Platform/releases/download/v0.6.0/IZ2S-0.6.0-linux-full.zip) or [**Lite**](https://github.com/byizmysh/IZ2S-Platform/releases/download/v0.6.0/IZ2S-0.6.0-linux-lite.zip) — for Linux x86_64 or ARM64, plus [iz2sciv-core-sd.zip](https://github.com/byizmysh/IZ2S-Platform/releases/download/v0.6.0/iz2sciv-core-sd.zip). Both PC packages install the same panel and use the same SD archive.
+3. **Extract the contents of [iz2sciv-core-sd.zip](https://github.com/byizmysh/IZ2S-Platform/releases/download/v0.6.0/iz2sciv-core-sd.zip) directly into the root of your microSD card.** The resulting paths must include `SD:/iz2s/`, `SD:/kaihen/`, `SD:/switch/` and `SD:/hbmenu.nro`. Do not leave the ZIP itself on the card or put its contents inside an extra enclosing folder. Keep the existing `Nintendo` folder and personal files.
+4. Extract the **Linux Full or Lite ZIP on your PC**. Open a normal desktop terminal in the extracted folder containing `install.sh` and run:
 
-Extract `IZ2S-0.5.0-linux.zip` on your PC and open the resulting `IZ2S-0.5.0-linux` folder. Run this command in that folder to install and open the panel:
+   ```sh
+   sh ./install.sh
+   ```
 
-```sh
-sh ./install.sh --launch
-```
+   Run it as your normal user. The installer selects x86_64 or ARM64 automatically, prepares missing system packages with administrator authorization, creates the **IZ2S 0.6.0** application shortcut and opens the panel in your existing browser. Full includes Node.js, Python and application dependencies. Lite checks installed dependencies first, reuses compatible versions and automatically downloads missing components from official sources; verified downloads are cached and reused.
 
-The installer verifies the files, prepares dependencies, creates an application-menu shortcut and launches the panel. It prints the installed directory, normally under `~/.local/share/iz2s-platform/releases/`. Package installation may require your password. Later, use the **IZ2S 0.5.0** shortcut or run `./start.sh` in the installed folder. Opening the panel again closes its previous session and starts a fresh one.
 
-The normal panel address is `http://127.0.0.1:39540/`. Use the URL opened or printed by the launcher, which includes local session authorization. Preview is available with `./preview.sh` or `node start.cjs --preview --no-open`; it opens a separate temporary port and disables console actions.
-
-### SD card and console
-
-Follow the full procedure for a first installation or migration from IZ2S without LayeredFS. For application or menu updates, see the [update instructions](docs/INSTALLATION.md#updating-an-existing-installation).
-
-1. **SD card:** choose the launch mode in the panel before preparing the card. For **Only IZ2S**, extract the embedded `iz2sciv-core-sd.zip` to the card root. For **DualBoot** or **Only KaiHEN**, download the SD archive for the selected mode from the panel and extract it to the same root; then copy the contents of the [official KaiHEN archive](https://github.com/ouncebrew/kaihen/releases/tag/20261201.1)’s `sdcard/` folder there. Replace matching files when updating and keep unrelated files, applications and game data. Safely eject the card.
-2. **Prepare PC:** complete the dependency, key and Wi-Fi checks shown by the panel.
-3. **Connect and install save:** reboot the console and select the English settings above. For a full reinstall or a switch from another loader, first back up any personal Civilization VII saves you need, then clear the game’s saves for the selected profile. Create a fresh wireless lobby, confirm readiness and press **Connect and install save** once. The panel restores PC Wi-Fi, checks the console loader and installs `IZ2SCIV.Civ7Save` automatically.
-4. **Launch:** after installing or replacing the launch save, fully restart the console once. Open Civilization VII and select **Load Game**. After `IZ2S CORE IS RUNNING`, close Civilization VII with **HOME → X**. Open a compatible Switch 1 or Switch 2 game while holding the shoulder button for your selected mode:
-
-| Mode | R + A | L + A |
-| --- | --- | --- |
-| Only IZ2S | IZ2S | Ordinary game launch |
-| DualBoot | IZ2S | KaiHEN |
-| Only KaiHEN | KaiHEN | Ordinary game launch |
-
-In **Only KaiHEN** mode, **R + L + A** opens the reserve IZ2S menu. Close the current game with **HOME → X** before switching menus. Mode settings are stored in `SD:/dualboot/`.
-
-After a full console restart, activate IZ2S through Civ7 → Load Game again; the compatible launch save does not need to be reinstalled. To play Switch 1 or Switch 2 games with mods, launch them normally **without R or L**.
+**Later updates:** once the card has been migrated to this combined IZ2S/KaiHEN installation, use **Update via card reader** in the panel to preserve applications and the saved startup choice. This update option does not replace the required cleanup when moving from an older IZ2S build. A fresh SD installation starts with DualBoot selected.
 
 ## Applications and controls
 
