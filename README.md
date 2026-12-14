@@ -1,20 +1,20 @@
 # IZ2S
 
-[Installation](docs/INSTALLATION.md) · [FAQ](FAQ.md) · [Compatibility](COMPATIBILITY.md)
+[Installation](#installation) · [IZ2S 0.6.0 release](https://github.com/byizmysh/IZ2S-Platform/releases/tag/v0.6.0) · [FAQ](FAQ.md) · [Compatibility](COMPATIBILITY.md)
 
 FAQ: [English](FAQ.md) · [Russian](FAQ.ru.md) · [Simplified Chinese](FAQ.zh.md) · [Spanish](FAQ.es.md)
 
 IZ2S combines a PC setup panel and a console application launcher for **Nintendo Switch 2**, using **Civilization VII** as the entry point. This edition is dedicated to Civilization VII. The SmileBASIC 4 edition and its input-device setup are now maintained in the separate [IZ2S-SB4 repository](https://github.com/byizmysh/IZ2S-SB4).
 
-The panel guides SD preparation, PC preparation, connection with automatic save installation, and launch. Once IZ2S is running, PC Link connects the application library and FTP provides file access.
+The panel guides SD preparation, PC preparation, connection with automatic save installation, and launch. Once IZ2S is running, the panel uses FTP to manage files and applications on the microSD card.
 
 **IZ2S 0.6.0 uses one combined installation: the IZ2S launcher now runs on top of KaiHEN.** The [SD package](https://github.com/byizmysh/IZ2S-Platform/releases/download/v0.6.0/iz2sciv-core-sd.zip) includes **IZ2S + KaiHEN 20261208.1** from [SeanHeuc/kaihen](https://github.com/SeanHeuc/kaihen); no separate KaiHEN download is needed. **Completely remove the previous IZ2S build before installing this package**, after backing up your personal data. See [Installation](#installation) below.
 
-Load Game preparation and console menu startup have been significantly accelerated by reducing repeated processing and streamlining file reads. [Changes in 0.5.0](https://github.com/byizmysh/IZ2S-Platform/releases/tag/v0.5.0).
+Version 0.6.0 adds Ribbon, Grid and List layouts, search, favorites, a Mountains theme, Split and Float for compatible applications, and game shortcuts from NX2 BreRun.
 
-IZ2S supports **LayeredFS** based on **KaiHEN 20261201.1** for game mods. It runs on the console without a continuously open PC panel. [Mod setup](tools/layeredfs/README.md).
+IZ2S supports **LayeredFS** through the bundled **KaiHEN 20261208.1** for game mods. It runs on the console without a continuously open PC panel. [Mod setup](tools/layeredfs/README.md).
 
-![IZ2S 0.5.0 console launcher](docs/images/iz2s-launcher-0.5.0.jpg)
+![IZ2S 0.6.0 console launcher with the Mountains theme](docs/images/iz2s-launcher-0.6.0.jpg)
 
 ## Requirements
 
@@ -46,26 +46,25 @@ Firmware, game edition and version are specific requirements; this release does 
 
 ## Applications and controls
 
-The single embedded **`iz2sciv-core-sd.zip`** includes the console environment, launcher and these applications. Other applications can be installed separately.
+The **`iz2sciv-core-sd.zip`** release download includes the console environment, launcher and these applications. Other applications can be installed separately.
 
 | Application | Version | Included in SD package |
 | --- | --- | --- |
-| [IZ2S Cheese](https://github.com/byizmysh/iz2s-cheese) | 0.8.7 | Yes |
-| [IZPSX emulator](https://github.com/byizmysh/IZPSX-emulator) | 0.5.3 | Yes |
-| [NX2 BreRun](https://github.com/byizmysh/nx2-brerun) | 0.9.0 | Yes, full-screen NRO |
-| Foldrift | 0.3.3 | Yes |
+| [IZ2S Cheese](https://github.com/byizmysh/iz2s-cheese) | 0.9.6 | Yes |
+| [NX2 BreRun](https://github.com/byizmysh/nx2-brerun) | 1.0.1 | Yes, full-screen NRO |
+| OunceShell | Bundled with KaiHEN | Yes |
 
-In the launcher, **A** opens the selected application and **X** opens Add app. **R + L3** toggles PC Link; **L + R3** toggles FTP. L3/R3 mean clicking the left/right stick. Enabling FTP on the console and connecting the panel's FTP client are separate states.
+In the launcher, **A** opens the selected application, **X** opens Add, **L3** opens Settings, and **−** opens Search. Enabling FTP on the console and connecting the panel to it are separate steps.
 
-Use **R + Up** to select two Split-compatible IZA applications. Press **+ and -** together to open window controls. NX2 BreRun and other NRO applications open full screen.
+Use Split to place two compatible applications side by side or Float to show one in a floating window. NX2 BreRun opens full screen.
 
-[**NX2 BreRun 0.9.0**](https://github.com/byizmysh/nx2-brerun) launches compatible Switch 1 and Switch 2 game dumps on Nintendo Switch 2; Switch 1 launches require an active compatible LayeredFS environment. Its NRO and `standin.nso` companion are included together at `SD:/iz2s/modules/nx2-brerun/`. Keep existing game data beside `launcher.nro` when updating.
+**NX2 BreRun 1.0.1** provides game shortcuts in the IZ2S library and is installed at `SD:/switch/nx2-brerun/nx2-brerun.nro`. See the [NX2 BreRun project](https://github.com/byizmysh/nx2-brerun) for supported games and formats.
 
-Application companions, manifests and license files must stay with their launchers. See [application storage and updates](docs/APPLICATIONS.md). The SD package includes `iz2s/` and `dualboot/defaults/`.
+Application companions, manifests and license files must stay with their launchers. See [application storage and updates](docs/APPLICATIONS.md). The two menus share compatible NRO applications in `SD:/switch/`.
 
 ## Documentation and support
 
-- [Release notes for 0.5.0](https://github.com/byizmysh/IZ2S-Platform/releases/tag/v0.5.0): DualBoot, Switch 1 title support on Switch 2, faster startup and the updated PC panel.
+- See the changes in the launcher, DualBoot and the PC panel in the [IZ2S 0.6.0 release notes](https://github.com/byizmysh/IZ2S-Platform/releases/tag/v0.6.0).
 - [Compatibility](COMPATIBILITY.md) lists the supported console and host configurations.
 - [Source layout and component origins](SOURCES.md).
 - [Support](SUPPORT.md): useful diagnostics without sharing private keys or session tokens.
