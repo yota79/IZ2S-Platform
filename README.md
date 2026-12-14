@@ -10,10 +10,6 @@ The panel guides SD preparation, PC preparation, connection with automatic save 
 
 **IZ2S 0.6.0 uses one combined installation: the IZ2S launcher now runs on top of KaiHEN.** The [SD package](https://github.com/byizmysh/IZ2S-Platform/releases/download/v0.6.0/iz2sciv-core-sd.zip) includes **IZ2S + KaiHEN 20261208.1** from [SeanHeuc/kaihen](https://github.com/SeanHeuc/kaihen); no separate KaiHEN download is needed. **Completely remove the previous IZ2S build before installing this package**, after backing up your personal data. See [Installation](#installation) below.
 
-Version 0.6.0 adds Ribbon, Grid and List layouts, search, favorites, a Mountains theme, Split and Float for compatible applications, and game shortcuts from NX2 BreRun.
-
-IZ2S supports **LayeredFS** through the bundled **KaiHEN 20261208.1** for game mods. It runs on the console without a continuously open PC panel. [Mod setup](tools/layeredfs/README.md).
-
 ![IZ2S 0.6.0 console launcher with the Mountains theme](docs/images/iz2s-launcher-0.6.0.jpg)
 
 ## Requirements
@@ -22,7 +18,7 @@ IZ2S supports **LayeredFS** through the bundled **KaiHEN 20261208.1** for game m
 - The **Nintendo Switch 1 cartridge of Civilization VII, version 1.0.0**.
 - A microSD card and card reader for the matching SD package.
 - For the first wireless-lobby installation: native Linux x64 / ARM64, a compatible Wi-Fi radio and your own Switch 1 `prod.keys`. Windows and WSL do not provide this initial LDN step.
-- Set the console interface to **English** and USB keyboard input to **English (US)** before starting Civilization VII. The exact settings paths are in the [installation guide](docs/INSTALLATION.md).
+- Set the console interface to **English** before starting Civilization VII. See the [installation guide](docs/INSTALLATION.md) for the menu path.
 
 Firmware, game edition and version are specific requirements; this release does not claim compatibility with other combinations. No Nintendo keys, BIOS, game images or personal saves are included.
 
@@ -76,8 +72,12 @@ Application companions, manifests and license files must stay with their launche
 - **BermTheSequel, pepsipu and kurumuz**: the [ns2jb family](https://gitlab.com/BermTheSequel/ns2jb2) and console connection work.
 - **Gezine, ItsNerisma / Nerisma, ave, Kinnay / Yannik Marchand**, and the contributors acknowledged by CivSwitchFS: [CivSwitch](https://github.com/Gezine/CivSwitch), [CivSwitchLDN](https://github.com/ItsNerisma/CivSwitchLDN), [CivSwitchFS](https://github.com/ItsNerisma/CivSwitchFS), its [kaiHEN port](https://github.com/s8n/CivSwitchFS-kaiHEN) and the [LDN library](https://github.com/kinnay/LDN).
 - **ouncebrew and contributors**: [kaiHEN](https://github.com/ouncebrew/kaihen), LayeredFS, libkaihen and libounce. **OunceVK, Mesa/NVK/Zink, devkitPro and switchbrew contributors**: graphics and homebrew runtime components.
+- **SeanHeuc and contributors** maintain the [KaiHEN fork bundled with IZ2S 0.6.0](https://github.com/SeanHeuc/kaihen).
+- **kurumuz and contributors** ported VitaShell by **TheOfficialFloW** as [OunceShell](https://github.com/kurumuz/ounceshell). OunceShell includes FTP code from [mtheall/ftpd](https://github.com/mtheall/ftpd).
 - **misshexa66 and OunceCake contributors**: [filesystem tools](https://github.com/misshexa66/OunceCake).
-- **PCSX-ReARMed and contributors**: the emulator used by IZPSX. **Olmectron**: the nx2-relink and nx2-flow code used by NX2 BreRun. IZ2S Cheese, IZPSX, Foldrift and NX2 BreRun keep their component licenses in the SD package at `iz2s/licenses/applications/`.
+- **PCSX-ReARMed and contributors** wrote the emulator used by IZPSX. **Olmectron** authored the nx2-relink and nx2-flow code used by NX2 BreRun. **TotalJustice** authored the [ftpsrv code used by NX2 BreRun](https://github.com/TotalJustice/ftpsrv).
+
+The 0.6.0 SD package includes license notices for KaiHEN and OunceShell under `licenses/`, and component notices for IZ2S Cheese and NX2 BreRun under `switch/iz2s-cheese/licenses/` and `switch/nx2-brerun/licenses/`.
 - **DejaVu/Bitstream, Monocypher, GitHub Octicons, Terser, Acorn and their dependencies' authors**: fonts, signature verification, icons and JavaScript processing. **Node.js, Python, Pillow, uv, OpenSSH, FFmpeg and other host-tool contributors** retain their own notices and terms.
 
 Full credits, including dependencies retained in native components, are recorded in [AUTHORS.md](AUTHORS.md) and the [license index](LICENSES/INDEX.md).
